@@ -5,6 +5,11 @@ Format [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 
 ## [Unreleased]
 
+### Değişti
+- MehburMC Launcher 0.36.0'a güncellendi (yeni Şematikler sayfası, "Launcher'da aç" bağlantıları, güvenlik
+  güncellemeleri): Windows ve Linux kartları, launcher detay sayfası (indirme bağlantıları, boyutlar, SHA-256,
+  yayın tarihi, "Bu sürümde yeni") ve EN çevirileri yeni sürümü gösteriyor. Android kartı v0.32.0'da kaldı.
+
 ### Eklendi
 - MehburMC Launcher, Death Note, Iron Golem Troll, Garip Şeyler MC ve Mehburity için sitenin içinde proje detay sayfaları açıldı (TR + EN): özellikler, kurulum adımları, gereksinimler, SHA-256 doğrulama ve sağda bir "Bilgiler" kutusu var. Launcher sayfasında ekran görüntüleri, Death Note'ta oyun videosu ve ekran görüntüleri, Iron Golem Troll'da oyun videosu, diğer modlarda eşya dokuları gösteriliyor.
 - Projelerim'deki bu projelerin "Sürüm Notları" düğmeleri artık GitHub'a değil, bu detay sayfalarına gidiyor.
