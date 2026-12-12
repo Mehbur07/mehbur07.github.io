@@ -6,6 +6,8 @@ Format [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 ## [Unreleased]
 
 ### Değişti
+- MehburMC Launcher 0.36.1'e güncellendi (Şematikler sayfasındaki 3D önizleme düzeltmesi): kartlar ve launcher
+  detay sayfası (indirme bağlantıları, SHA-256, sürüm ve tarih) yeni sürümü gösteriyor.
 - MehburMC Launcher 0.36.0'a güncellendi (yeni Şematikler sayfası, "Launcher'da aç" bağlantıları, güvenlik
   güncellemeleri): Windows ve Linux kartları, launcher detay sayfası (indirme bağlantıları, boyutlar, SHA-256,
   yayın tarihi, "Bu sürümde yeni") ve EN çevirileri yeni sürümü gösteriyor. Android kartı v0.32.0'da kaldı.

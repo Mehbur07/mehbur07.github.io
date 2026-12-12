@@ -263,7 +263,7 @@ window.M07_TRANSLATIONS = {
     "pd.files": "Files",
     "pd.version": "Version",
     "pd.date": "Released",
-    "pd.date.dec11": "December 11, 2026",
+    "pd.date.dec12": "December 12, 2026",
     "pd.tech": "Built with",
     "pd.license": "License",
     "pd.back": "← All projects",
