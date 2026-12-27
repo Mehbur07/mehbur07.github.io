@@ -6,6 +6,7 @@ Format [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 ## [Unreleased]
 
 ### Değişti
+- MehburAI kartına "Tarayıcıda Dene" düğmesi eklendi (TR + EN); yapay zekânın yeni sitesini (https://mehburai.github.io) açar.
 - MehburMC Launcher'ın Android sürümü 0.32.1'e güncellendi (giriş yapınca uygulamanın kapanması düzeltildi):
   "İndir" penceresindeki Android bağlantısı ve sürüm numarası.
 - MehburAI v3.0 yayına çıktığı için kartı "Hazır Projeler"e taşındı: "STABİL DEĞİL" bandı kalktı, açıklaması yenilendi (TR + EN),
