@@ -68,13 +68,13 @@ kaynak-gorseller/        Logoların orijinalleri (git'e girmez, sadece bu bilgis
 Dosyalar repoya konmaz, her sürüm ayrı bir GitHub Release olarak yüklenir. Etiket (tag) biçimi `<proje>-v<sürüm>`:
 `mehburmc-launcher-v0.37.0`, `deathnote-v1.0.0`, `irongolemtroll-v1.0.0`, `garipseylermc-v0.1.0`, `mehburity-v0.1.0`.
 
-Launcher'ın Windows (`.exe`) ve Linux (`.deb`) dosyaları aynı sürümün Release'inde durur; Projelerim'de her birinin ayrı kartı vardır. Yeni sürümde iki dosyayı da aynı Release'e yükle (`gh release upload <tag> dosya`).
+Launcher'ın Windows (`.exe`) ve Linux (`.deb`) dosyaları aynı sürümün Release'inde durur. Projelerim'de launcher'ın tek kartı vardır: "İndir" düğmesi Windows, Linux ve Android dosyalarının, "Git" düğmesi tanıtım sitesi ile kütüphane sitesinin olduğu pencereyi açar (`projelerim.html` sonundaki `mmc-indir` ve `mmc-git`). Yeni sürümde iki dosyayı da aynı Release'e yükle (`gh release upload <tag> dosya`).
 
 ```bash
 gh release create deathnote-v1.1.0 --target main --title "Death Note v1.1.0" --notes-file notlar.md deathnote-1.1.0.jar
 ```
 
-Sonra `projelerim.html` içinde o kartın sürüm satırını ve "İndir" bağlantısını (`releases/download/<tag>/<dosya>`) yeni etikete göre güncelle.
+Sonra `projelerim.html` içinde o kartın sürüm satırını ve "İndir" bağlantısını (`releases/download/<tag>/<dosya>`) yeni etikete göre güncelle. Launcher'da indirme bağlantıları, sürümler ve boyutlar `mmc-indir` penceresindedir.
 
 "Sürüm Notları" düğmesi GitHub'a değil, sitedeki proje detay sayfasına (`proje-*.html`) gider. Yeni sürümde o sayfada da şunları güncelle: üstteki "İndir" bağlantıları ve sürüm satırı, "Bu sürümde yeni" maddeleri (launcher), Linux kurulum komutundaki dosya adı, "Dosyayı doğrulama" bölümündeki SHA-256 değerleri (`gh release view <tag> --json assets` ile görülür) ve sağdaki "Bilgiler" kutusundaki sürüm ile yayın tarihi. Değişen yazıların İngilizcesini `translations.js` içindeki `pd.` ile başlayan anahtarlarda güncellemeyi unutma.
 

@@ -7,6 +7,7 @@
    5) Neon sahnedeki parçacık ağı + sitenin arka planında dolaşan neon sarı parçacıklar
    6) "STABİL DEĞİL" polis bandının açısı
    7) İletişim formu (Web3Forms)
+   8) Açılır pencereler (Projelerim: "İndir" ve "Git")
    ========================================================= */
 (function () {
   'use strict';
@@ -400,6 +401,25 @@
     });
   }
 
+  /* ---------- 8) Açılır pencereler ---------- */
+
+  // data-dialog="kimlik" yazan düğme, o kimlikteki <dialog> penceresini açar.
+  // Esc ile kapanmayı ve odağın düğmeye geri dönmesini tarayıcı kendisi yapar.
+  function setupDialog(button) {
+    var dialog = document.getElementById(button.getAttribute('data-dialog'));
+    if (!dialog) return;
+    button.addEventListener('click', function () { dialog.showModal(); });
+    dialog.querySelector('[data-dialog-close]').addEventListener('click', function () { dialog.close(); });
+    // Pencerenin dışına (karartılmış alana) basınca da kapanır
+    dialog.addEventListener('click', function (event) {
+      if (event.target !== dialog) return;
+      var box = dialog.getBoundingClientRect();
+      var inside = event.clientX >= box.left && event.clientX <= box.right &&
+        event.clientY >= box.top && event.clientY <= box.bottom;
+      if (!inside) dialog.close();
+    });
+  }
+
   /* ---------- Başlat ---------- */
 
   var header = document.querySelector('[data-layout="header"]');
@@ -416,4 +436,5 @@
   startAmbientParticles();
   document.querySelectorAll('.tape').forEach(fitTape);
   document.querySelectorAll('[data-contact-form]').forEach(setupContactForm);
+  document.querySelectorAll('[data-dialog]').forEach(setupDialog);
 })();

@@ -6,6 +6,9 @@ Format [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 ## [Unreleased]
 
 ### Değişti
+- Projelerim'deki altı MehburMC kartı (Windows, Linux, Android, macOS, tanıtım sitesi, kütüphane) tek "MehburMC Launcher"
+  kartında birleşti (TR + EN). "İndir" düğmesi Windows/Linux/Android seçeneklerini, "Git" düğmesi iki sitenin
+  bağlantılarını açan bir pencere gösterir. Ana sayfadaki sayaç "7 hazır · 6 geliştiriliyor" oldu.
 - MehburMC kartlarının logosu yenilendi (`assets/img/mehburmc.jpg`).
 - MehburMC Launcher 0.37.0'a güncellendi (yeni logo ve uygulama simgesi): kartlar ve launcher detay sayfası
   (indirme bağlantıları, boyutlar, SHA-256, sürüm, tarih, "Bu sürümde yeni") ve EN çevirileri.
