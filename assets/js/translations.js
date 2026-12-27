@@ -139,6 +139,7 @@ window.M07_TRANSLATIONS = {
     'projects.typeDesktop': 'Desktop App',
     'projects.installGuide': 'Install Guide',
     'projects.visit': 'Visit Site',
+    'projects.tryOnline': 'Try in Browser',
     'projects.w11.meta': 'Runs in the browser',
     'projects.w11.subtitle': 'A MehburOS desktop that runs in your browser',
     'projects.w11.text': "A MehburOS-themed virtual desktop that opens on computers, tablets and phones with no installation. It has draggable, snappable windows, a bottom panel, notifications and apps like Files, Text Editor, Calculator, Paint, Terminal and Browser, plus a demo of the MehburMC Launcher. Your files are saved to a real folder on your device. You can add it to your home screen and it opens even without an internet connection.",
