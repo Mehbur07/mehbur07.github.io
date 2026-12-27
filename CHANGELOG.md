@@ -8,6 +8,7 @@ Format [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 ### Değişti
 - MehburAI v3.0 yayına çıktığı için kartı "Hazır Projeler"e taşındı: "STABİL DEĞİL" bandı kalktı, açıklaması yenilendi (TR + EN),
   "İndir", "Sürüm Notları" ve "Kaynak Kodu" düğmeleri eklendi. Ana sayfadaki sayaç "8 hazır · 5 geliştiriliyor" oldu.
+- MehburAI kartının logosu v3.0 ile gelen yeni logoyla değişti (`assets/img/mehburai.jpg`).
 - Projelerim'deki altı MehburMC kartı (Windows, Linux, Android, macOS, tanıtım sitesi, kütüphane) tek "MehburMC Launcher"
   kartında birleşti (TR + EN). "İndir" düğmesi Windows/Linux/Android seçeneklerini, "Git" düğmesi iki sitenin
   bağlantılarını açan bir pencere gösterir. Ana sayfadaki sayaç "7 hazır · 6 geliştiriliyor" oldu.
