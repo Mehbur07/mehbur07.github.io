@@ -55,115 +55,28 @@
           </div>
 
           <div class="grid">
-            <!-- MehburMC Launcher -->
+            <!-- MehburMC Launcher: bütün sürümler ve siteler bu tek kartta. "İndir" ve "Git" sayfanın sonundaki pencereleri açar -->
             <article class="card project-card">
               <div class="project-card__head">
                 <div class="card__media"><img src="assets/img/mehburmc.jpg" alt="MehburMC Launcher logosu" data-i18n-attr="alt:alt.mmc" width="88" height="88" loading="lazy"></div>
                 <div class="project-card__title">
                   <span class="badge" data-i18n="projects.typeLauncher">Minecraft Launcher</span>
                   <h3>MehburMC Launcher</h3>
-                  <span class="project-card__meta">v0.37.0 · Windows · 15 MB</span>
+                  <span class="project-card__meta">v0.37.0 · Windows · Linux · Android</span>
                 </div>
               </div>
               <p class="project-card__subtitle" data-i18n="projects.mmc.subtitle">Hafif ve hızlı Minecraft launcher</p>
-              <p data-i18n="projects.mmc.text">Kendi geliştirdiğim, Tauri ile yazılmış son derece hafif bir Windows Minecraft launcher'ı. Vanilla, Forge, Fabric ve OptiFine sürümlerini tek tıkla kurar; CurseForge ve Modrinth üzerinden mod ve modpack'leri kolayca içe aktarır. Java Runtime'ı gerekli sürümle kendisi indirip kurar. Düşük RAM kullanımı, tema ve RAM ayarları ile otomatik güncelleme desteği bir arada.</p>
+              <p data-i18n="projects.mmc.text">Kendi geliştirdiğim, Tauri ile yazılmış son derece hafif bir Minecraft launcher'ı; Windows, Linux ve Android'de (deneme sürümü) çalışır. Vanilla, Forge, Fabric ve OptiFine sürümlerini tek tıkla kurar; CurseForge ve Modrinth üzerinden mod ve modpack'leri kolayca içe aktarır. Java Runtime'ı gerekli sürümle kendisi indirip kurar. Tanıtım sitesine ve oyuncuların mod paylaştığı MehburMC Kütüphanesi'ne Git düğmesinden ulaşabilirsin.</p>
               <ul class="tags">
-                <li class="tag">Windows</li><li class="tag">Tauri</li><li class="tag">Vanilla</li><li class="tag">Forge</li>
-                <li class="tag">Fabric</li><li class="tag">OptiFine</li><li class="tag">CurseForge</li><li class="tag">Modrinth</li>
+                <li class="tag">Windows</li><li class="tag">Linux</li><li class="tag">Android</li><li class="tag">Tauri</li>
+                <li class="tag">Vanilla</li><li class="tag">Forge</li><li class="tag">Fabric</li><li class="tag">OptiFine</li>
+                <li class="tag">CurseForge</li><li class="tag">Modrinth</li>
               </ul>
               <div class="card__footer btn-row">
-                <a class="btn btn--primary btn--sm" href="https://github.com/Mehbur07/mehbur07.github.io/releases/download/mehburmc-launcher-v0.37.0/MehburMCLauncher.exe" data-i18n="projects.download">İndir</a>
-                <a class="btn btn--ghost btn--sm" href="https://mehburmc.github.io/" target="_blank" rel="noopener" data-i18n="projects.details">Detaylar</a>
+                <button type="button" class="btn btn--primary btn--sm" data-dialog="mmc-indir" aria-haspopup="dialog" data-i18n="projects.download">İndir</button>
+                <button type="button" class="btn btn--ghost btn--sm" data-dialog="mmc-git" aria-haspopup="dialog" data-i18n="projects.go">Git</button>
                 <a class="btn btn--ghost btn--sm" href="proje-mehburmc-launcher.html" data-i18n="projects.releaseNotes">Sürüm Notları</a>
                 <a class="btn btn--ghost btn--sm" href="https://github.com/Mehbur07/MehburMC-Launcher" target="_blank" rel="noopener" data-i18n="projects.source">Kaynak Kodu</a>
-              </div>
-            </article>
-
-            <!-- MehburMC Launcher (Linux): aynı Release'teki .deb dosyası -->
-            <article class="card project-card">
-              <div class="project-card__head">
-                <div class="card__media"><img src="assets/img/mehburmc.jpg" alt="MehburMC Launcher Linux logosu" data-i18n-attr="alt:alt.mmcl" width="88" height="88" loading="lazy"></div>
-                <div class="project-card__title">
-                  <span class="badge" data-i18n="projects.typeLauncher">Minecraft Launcher</span>
-                  <h3>MehburMC Launcher Linux Version</h3>
-                  <span class="project-card__meta">v0.37.0 · Linux · <span data-i18n="projects.mmcl.size">8,3 MB</span></span>
-                </div>
-              </div>
-              <p class="project-card__subtitle" data-i18n="projects.mmcl.subtitle">Ubuntu 26.04 ve MehburOS için .deb paketi</p>
-              <p data-i18n="projects.mmcl.text">MehburMC Launcher'ın Linux sürümü. Dosyanın olduğu klasörde terminal açıp aşağıdaki tek komutla kurulur; gereken paketler otomatik yüklenir. Sonraki sürümler launcher'ın içinden güncellenir.</p>
-              <pre class="cmd"><code>sudo apt install ./MehburMC-Launcher_0.37.0_amd64.deb</code></pre>
-              <ul class="tags">
-                <li class="tag">Linux</li><li class="tag">Ubuntu 26.04</li><li class="tag">MehburOS</li><li class="tag">.deb</li><li class="tag">amd64</li><li class="tag">Tauri</li>
-              </ul>
-              <div class="card__footer btn-row">
-                <a class="btn btn--primary btn--sm" href="https://github.com/Mehbur07/mehbur07.github.io/releases/download/mehburmc-launcher-v0.37.0/MehburMC-Launcher_0.37.0_amd64.deb" data-i18n="projects.download">İndir</a>
-                <a class="btn btn--ghost btn--sm" href="https://mehburmc.github.io/" target="_blank" rel="noopener" data-i18n="projects.details">Detaylar</a>
-                <a class="btn btn--ghost btn--sm" href="proje-mehburmc-launcher.html#linux" data-i18n="projects.releaseNotes">Sürüm Notları</a>
-                <a class="btn btn--ghost btn--sm" href="https://github.com/Mehbur07/MehburMC-Launcher" target="_blank" rel="noopener" data-i18n="projects.source">Kaynak Kodu</a>
-              </div>
-            </article>
-
-            <!-- MehburMC Launcher (Android): aynı Release'teki .apk dosyası -->
-            <article class="card project-card">
-              <div class="project-card__head">
-                <div class="card__media"><img src="assets/img/mehburmc.jpg" alt="MehburMC Launcher Android logosu" data-i18n-attr="alt:alt.mmca" width="88" height="88" loading="lazy"></div>
-                <div class="project-card__title">
-                  <span class="badge" data-i18n="projects.typeLauncher">Minecraft Launcher</span>
-                  <h3>MehburMC Launcher Android Version</h3>
-                  <span class="project-card__meta">v0.32.0 · Android · 43 MB</span>
-                </div>
-              </div>
-              <p class="project-card__subtitle" data-i18n="projects.mmca.subtitle">Telefonda Minecraft Java Edition (deneme sürümü)</p>
-              <p data-i18n="projects.mmca.text">MehburMC Launcher'ın Android sürümü: Minecraft Java Edition'ı doğrudan telefonda çalıştırır. Gereken Java'yı ilk oyunda kendisi indirir; oyun içinde yürüme çubuğu, zıplama, envanter ve eşya çubuğu için dokunmatik düğmeler var. APK'yı telefona indirip aç; bilinmeyen kaynaklardan yükleme izni istenirse ver. Henüz deneme aşamasında.</p>
-              <ul class="tags">
-                <li class="tag">Android</li><li class="tag">arm64</li><li class="tag">.apk</li><li class="tag">Tauri</li><li class="tag" data-i18n="projects.mmca.beta">Deneme</li>
-              </ul>
-              <div class="card__footer btn-row">
-                <a class="btn btn--primary btn--sm" href="https://github.com/Mehbur07/mehbur07.github.io/releases/download/mehburmc-launcher-v0.32.0/MehburMC-0.32.0-arm64.apk" data-i18n="projects.download">İndir</a>
-                <a class="btn btn--ghost btn--sm" href="https://mehburmc.github.io/" target="_blank" rel="noopener" data-i18n="projects.details">Detaylar</a>
-                <a class="btn btn--ghost btn--sm" href="https://github.com/Mehbur07/MehburMC-Launcher" target="_blank" rel="noopener" data-i18n="projects.source">Kaynak Kodu</a>
-              </div>
-            </article>
-
-            <!-- MehburMC Launcher-Site: launcher'ın tanıtım ve indirme sitesi (mmc-site reposu) -->
-            <article class="card project-card">
-              <div class="project-card__head">
-                <div class="card__media"><img src="assets/img/mehburmc.jpg" alt="MehburMC Launcher-Site logosu" data-i18n-attr="alt:alt.mmcsite" width="88" height="88" loading="lazy"></div>
-                <div class="project-card__title">
-                  <span class="badge" data-i18n="projects.typeSite">Web Sitesi</span>
-                  <h3>MehburMC Launcher-Site</h3>
-                  <span class="project-card__meta">v1.0.0 · TR / EN</span>
-                </div>
-              </div>
-              <p class="project-card__subtitle" data-i18n="projects.mmcsite.subtitle">MehburMC Launcher'ın resmi sitesi</p>
-              <p data-i18n="projects.mmcsite.text">MehburMC Launcher'ın kendi tanıtım ve indirme sitesi. İndir butonu, sistemine uygun dosyayı (Windows .exe / Linux .deb) en son sürümüyle GitHub'dan canlı getirir. Ekran görüntüleri, SSS ve kaynak kod da burada; Türkçe ve İngilizce, Minecraft havasında bir 404 sayfasıyla.</p>
-              <ul class="tags">
-                <li class="tag">HTML</li><li class="tag">CSS</li><li class="tag">JavaScript</li><li class="tag">GitHub API</li><li class="tag">GitHub Pages</li>
-              </ul>
-              <div class="card__footer btn-row">
-                <a class="btn btn--primary btn--sm" href="https://mehburmc.github.io/" target="_blank" rel="noopener" data-i18n="projects.visit">Siteye Git</a>
-                <a class="btn btn--ghost btn--sm" href="https://github.com/mehburmc/mehburmc.github.io" target="_blank" rel="noopener" data-i18n="projects.source">Kaynak Kodu</a>
-              </div>
-            </article>
-
-            <!-- MehburMC Kütüphanesi: launcher ile ortak mod kütüphanesinin sitesi (mehburmclibrary.github.io) -->
-            <article class="card project-card">
-              <div class="project-card__head">
-                <div class="card__media"><img src="assets/img/mehburmc.jpg" alt="MehburMC Kütüphanesi logosu" data-i18n-attr="alt:alt.mmclib" width="88" height="88" loading="lazy"></div>
-                <div class="project-card__title">
-                  <span class="badge" data-i18n="projects.typeSite">Web Sitesi</span>
-                  <h3>MehburMC Kütüphanesi</h3>
-                  <span class="project-card__meta">v1.0.0 · TR / EN</span>
-                </div>
-              </div>
-              <p class="project-card__subtitle" data-i18n="projects.mmclib.subtitle">MehburMC topluluğunun mod paylaşım sitesi</p>
-              <p data-i18n="projects.mmclib.text">MehburMC Launcher'daki kütüphaneyle aynı yere bağlı bir site: launcher'dan ya da siteden yüklenen modlar, modpack'ler, resource pack'ler ve shader'lar iki yerde birden görünür. Giriş yapmadan göz atıp indirebilir, MehburMC hesabınla girip kendi modunu yükleyebilirsin. Açık/koyu tema ve Türkçe/İngilizce destekli.</p>
-              <ul class="tags">
-                <li class="tag">TypeScript</li><li class="tag">Vite</li><li class="tag">Supabase</li><li class="tag">GitHub Pages</li>
-              </ul>
-              <div class="card__footer btn-row">
-                <a class="btn btn--primary btn--sm" href="https://mehburmclibrary.github.io/" target="_blank" rel="noopener" data-i18n="projects.visit">Siteye Git</a>
-                <a class="btn btn--ghost btn--sm" href="https://github.com/mehburmclibrary/mehburmclibrary.github.io" target="_blank" rel="noopener" data-i18n="projects.source">Kaynak Kodu</a>
               </div>
             </article>
 
@@ -391,23 +304,65 @@
                 <li class="tag" data-i18n="projects.rg.survival">Hayatta Kalma</li>
               </ul>
             </article>
-
-            <!-- MehburMC Launcher (macOS): geliştiriliyor, indirme yok -->
-            <article class="card project-card">
-              <div class="project-card__head">
-                <div class="card__media"><img src="assets/img/mehburmc.jpg" alt="MehburMC Launcher macOS logosu" data-i18n-attr="alt:alt.mmcm" width="88" height="88" loading="lazy"></div>
-                <div class="project-card__title">
-                  <span class="badge badge--outline" data-i18n="projects.inDev">Geliştiriliyor</span>
-                  <h3>MehburMC Launcher macOS Version</h3>
-                </div>
-              </div>
-              <p data-i18n="projects.mmcm.text">MehburMC Launcher'ın Mac sürümü; Apple Silicon (M1 ve sonrası) ve Intel Mac'lerde çalışacak. Detaylar çok yakında!</p>
-            </article>
           </div>
         </div>
 
       </div>
     </section>
+
+    <!-- MehburMC Launcher kartının "İndir" penceresi. Yeni sürümde buradaki bağlantıları, sürümleri ve boyutları güncelle -->
+    <dialog class="dialog" id="mmc-indir" aria-labelledby="mmc-indir-baslik">
+      <div class="dialog__head">
+        <h2 id="mmc-indir-baslik" data-i18n="projects.mmc.dlTitle">MehburMC Launcher'ı indir</h2>
+        <button type="button" class="icon-btn" data-dialog-close aria-label="Kapat" data-i18n-attr="aria-label:dialog.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <ul class="dialog__list">
+        <li>
+          <a class="dialog__item" href="https://github.com/Mehbur07/mehbur07.github.io/releases/download/mehburmc-launcher-v0.37.0/MehburMCLauncher.exe">
+            <span class="dialog__text"><strong>Windows</strong><span>v0.37.0 · .exe · 15 MB</span></span>
+            <span class="dialog__arrow" aria-hidden="true">↓</span>
+          </a>
+        </li>
+        <li>
+          <a class="dialog__item" href="https://github.com/Mehbur07/mehbur07.github.io/releases/download/mehburmc-launcher-v0.37.0/MehburMC-Launcher_0.37.0_amd64.deb">
+            <span class="dialog__text"><strong>Linux</strong><span>v0.37.0 · .deb · <span data-i18n="projects.mmcl.size">8,3 MB</span> · Ubuntu 26.04, MehburOS</span></span>
+            <span class="dialog__arrow" aria-hidden="true">↓</span>
+          </a>
+          <p class="dialog__note" data-i18n="projects.mmcl.install">Kurmak için dosyanın olduğu klasörde terminal açıp şunu çalıştır:</p>
+          <pre class="cmd"><code>sudo apt install ./MehburMC-Launcher_0.37.0_amd64.deb</code></pre>
+        </li>
+        <li>
+          <a class="dialog__item" href="https://github.com/Mehbur07/mehbur07.github.io/releases/download/mehburmc-launcher-v0.32.0/MehburMC-0.32.0-arm64.apk">
+            <span class="dialog__text"><strong>Android</strong><span>v0.32.0 · .apk · 43 MB · <span data-i18n="projects.mmca.beta">Deneme sürümü</span></span></span>
+            <span class="dialog__arrow" aria-hidden="true">↓</span>
+          </a>
+          <p class="dialog__note" data-i18n="projects.mmca.install">APK'yı telefona indirip aç; bilinmeyen kaynaklardan yükleme izni istenirse ver.</p>
+        </li>
+      </ul>
+      <p class="dialog__note" data-i18n="projects.mmcm.note">macOS sürümü geliştiriliyor.</p>
+    </dialog>
+
+    <!-- MehburMC Launcher kartının "Git" penceresi -->
+    <dialog class="dialog" id="mmc-git" aria-labelledby="mmc-git-baslik">
+      <div class="dialog__head">
+        <h2 id="mmc-git-baslik" data-i18n="projects.mmc.goTitle">Nereye gitmek istersin?</h2>
+        <button type="button" class="icon-btn" data-dialog-close aria-label="Kapat" data-i18n-attr="aria-label:dialog.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <ul class="dialog__list">
+        <li>
+          <a class="dialog__item" href="https://mehburmc.github.io/" target="_blank" rel="noopener">
+            <span class="dialog__text"><strong data-i18n="projects.mmcsite.name">MehburMC Launcher Sitesi</strong><span data-i18n="projects.mmcsite.short">Tanıtım, ekran görüntüleri ve sık sorulan sorular</span></span>
+            <span class="dialog__arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="dialog__item" href="https://mehburmclibrary.github.io/" target="_blank" rel="noopener">
+            <span class="dialog__text"><strong data-i18n="projects.mmclib.name">MehburMC Kütüphanesi</strong><span data-i18n="projects.mmclib.short">Oyuncuların paylaştığı modlar, modpack'ler ve shader'lar</span></span>
+            <span class="dialog__arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
+    </dialog>
   </main>
 
   <footer class="site-footer" data-layout="footer"></footer>
