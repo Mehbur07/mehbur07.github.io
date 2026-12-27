@@ -6,6 +6,8 @@ Format [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 ## [Unreleased]
 
 ### Değişti
+- MehburMC Launcher'ın Android sürümü 0.32.1'e güncellendi (giriş yapınca uygulamanın kapanması düzeltildi):
+  "İndir" penceresindeki Android bağlantısı ve sürüm numarası.
 - MehburAI v3.0 yayına çıktığı için kartı "Hazır Projeler"e taşındı: "STABİL DEĞİL" bandı kalktı, açıklaması yenilendi (TR + EN),
   "İndir", "Sürüm Notları" ve "Kaynak Kodu" düğmeleri eklendi. Ana sayfadaki sayaç "8 hazır · 5 geliştiriliyor" oldu.
 - MehburAI kartının logosu v3.0 ile gelen yeni logoyla değişti (`assets/img/mehburai.jpg`).
