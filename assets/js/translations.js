@@ -43,7 +43,11 @@ window.M07_TRANSLATIONS = {
     'lightbox.label': 'Resim görüntüleyici',
     'lightbox.close': 'Kapat',
     'lightbox.prev': 'Önceki resim',
-    'lightbox.next': 'Sonraki resim'
+    'lightbox.next': 'Sonraki resim',
+
+    /* "Yayındayım" etiketi (JavaScript yazar; {platform} yerine Kick/Twitch/YouTube gelir) */
+    'live.label': 'Yayındayım',
+    'live.watch': 'Yayındayım: {platform} üzerinden izle (yeni sekmede açılır)'
   },
   en: {
     /* --- Ortak (menü, alt bilgi) --- */
@@ -219,6 +223,8 @@ window.M07_TRANSLATIONS = {
     'lightbox.close': 'Close',
     'lightbox.prev': 'Previous image',
     'lightbox.next': 'Next image',
+    'live.label': 'Live now',
+    'live.watch': 'Live now: watch on {platform} (opens in a new tab)',
     /* --- Proje detay sayfaları (proje-*.html) --- */
     "pd.mmc.dlWin": "Download for Windows",
     "pd.mmc.dlLinux": "Download for Linux (.deb)",

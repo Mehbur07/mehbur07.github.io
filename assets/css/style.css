@@ -1250,3 +1250,76 @@ html.lightbox-open { overflow: hidden; }
   .lightbox__prev { grid-column: 1; justify-self: end; margin-right: 12px; }
   .lightbox__next { grid-column: 2; justify-self: start; margin-left: 12px; }
 }
+
+/* ---------- "Yayındayım" etiketi (Kick / Twitch / YouTube canlı yayını) ---------- */
+
+/* Neon lime: koyu yazıyla birlikte iki temada da çok net okunur */
+:root { --lime: #c6ff1a; --lime-edge: #8fcc00; --lime-glow: rgba(198, 255, 26, .55); }
+
+/* Üst menüdeki logo ile etiketi bir arada tutan kutu */
+.brand-wrap { position: relative; display: inline-flex; min-width: 0; }
+
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  min-height: 24px;
+  padding: 4px 10px;
+  border: 1px solid var(--lime-edge);
+  border-radius: 999px;
+  background: var(--lime);
+  color: #0b0614;
+  font-family: var(--font-display);
+  font-size: .7rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 0 14px var(--lime-glow);
+  animation: live-glow 2s ease-in-out infinite;
+}
+/* display:inline-flex "hidden" özelliğini ezmesin: yayında değilken hiç görünmez */
+.live-badge[hidden] { display: none; }
+.live-badge:hover { filter: brightness(1.08); box-shadow: 0 0 24px var(--lime-glow); }
+
+/* Yanıp sönen nokta */
+.live-badge__dot {
+  flex: none;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #0b0614;
+  animation: live-blink 1.2s ease-in-out infinite;
+}
+/* Platform adı ("· Kick") sadece ana sayfadaki büyük etikette görünür */
+.live-badge__platform { display: none; opacity: .75; }
+.live-badge__platform::before { content: "· "; }
+
+/* Üst menü: logonun üst kenarına oturan küçük etiket */
+.live-badge--header {
+  position: absolute;
+  left: -8px;
+  top: -9px;
+  z-index: 2;
+}
+
+/* Ana sayfa sahnesi: pixel M07 yazısının üstünde büyük etiket */
+.live-badge--hero {
+  min-height: 40px;
+  padding: 8px 16px;
+  gap: 10px;
+  font-size: 1rem;
+}
+.live-badge--hero .live-badge__dot { width: 10px; height: 10px; }
+.live-badge--hero .live-badge__platform { display: inline; }
+
+@keyframes live-glow {
+  0%, 100% { box-shadow: 0 0 10px var(--lime-glow); }
+  50% { box-shadow: 0 0 26px rgba(198, 255, 26, .9); }
+}
+@keyframes live-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .25; }
+}
