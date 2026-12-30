@@ -37,7 +37,13 @@ window.M07_TRANSLATIONS = {
     'form.sending': 'Gönderiliyor…',
     'form.success': 'Mesajın gönderildi, teşekkürler! En kısa sürede dönüş yaparım.',
     'form.error': 'Mesaj gönderilemedi. Lütfen biraz sonra tekrar dene ya da doğrudan e-posta at.',
-    'form.network': 'Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.'
+    'form.network': 'Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.',
+
+    /* Galeri lightbox'ının düğmeleri (JavaScript yazar) */
+    'lightbox.label': 'Resim görüntüleyici',
+    'lightbox.close': 'Kapat',
+    'lightbox.prev': 'Önceki resim',
+    'lightbox.next': 'Sonraki resim'
   },
   en: {
     /* --- Ortak (menü, alt bilgi) --- */
@@ -209,6 +215,10 @@ window.M07_TRANSLATIONS = {
     'form.success': "Your message has been sent, thanks! I'll get back to you as soon as I can.",
     'form.error': "Your message couldn't be sent. Please try again a bit later or email me directly.",
     'form.network': "Couldn't connect. Check your internet connection and try again.",
+    'lightbox.label': 'Image viewer',
+    'lightbox.close': 'Close',
+    'lightbox.prev': 'Previous image',
+    'lightbox.next': 'Next image',
     /* --- Proje detay sayfaları (proje-*.html) --- */
     "pd.mmc.dlWin": "Download for Windows",
     "pd.mmc.dlLinux": "Download for Linux (.deb)",

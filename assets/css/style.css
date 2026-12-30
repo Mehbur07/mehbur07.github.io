@@ -1149,3 +1149,104 @@ main .container,
 .dialog__note { margin-top: 8px; font-size: .88rem; color: var(--text-muted); }
 .dialog .cmd { margin-top: 8px; }
 .dialog__list + .dialog__note { margin-top: 16px; }
+
+/* ---------- Galeri lightbox'ı (proje detay sayfaları) ---------- */
+
+/* Küçük resmin üstüne gelince büyüteç imleci: tıklayınca büyür */
+.gallery a { cursor: zoom-in; }
+
+/* Açıkken arka sayfa kaymasın */
+html.lightbox-open { overflow: hidden; }
+
+/* Bütün ekranı kaplayan pencere. Resimler iki temada da koyu zeminde daha iyi
+   göründüğü için zemin her zaman koyu. */
+.lightbox {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;           /* telefonda adres çubuğu açılıp kapanınca taşmasın */
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(5, 2, 12, .9);
+  color: #f4effc;
+  overscroll-behavior: contain;
+}
+.lightbox[open] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-items: center;
+}
+.lightbox::backdrop { background: rgba(5, 2, 12, .94); }
+
+.lightbox__bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left));
+}
+.lightbox__count { font-family: var(--font-mono); font-size: .9rem; color: #b9a9d9; }
+.lightbox--single .lightbox__count { visibility: hidden; }
+
+/* Yuvarlak düğmeler: parmakla rahat basılsın diye 48 px */
+.lightbox__btn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid #3a2560;
+  border-radius: 50%;
+  background: rgba(26, 15, 46, .85);
+  color: #f4effc;
+  cursor: pointer;
+  transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+.lightbox__btn svg { width: 24px; height: 24px; }
+.lightbox__btn:hover { border-color: #9d4dff; background: #23143d; box-shadow: 0 0 20px rgba(157, 77, 255, .45); }
+.lightbox__btn:focus-visible { outline: 2px solid #ffe62e; outline-offset: 3px; }
+.lightbox__prev { grid-column: 1; grid-row: 2; margin-left: max(12px, env(safe-area-inset-left)); }
+.lightbox__next { grid-column: 3; grid-row: 2; margin-right: max(12px, env(safe-area-inset-right)); }
+.lightbox--single .lightbox__nav { visibility: hidden; }
+
+.lightbox__figure {
+  grid-column: 2;
+  grid-row: 2;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 8px 16px max(20px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.lightbox__img {
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid #3a2560;
+  border-radius: var(--radius-sm);
+  background: #0b0614;
+  box-shadow: 0 20px 60px -20px rgba(157, 77, 255, .5);
+  transition: opacity .2s;
+}
+.lightbox__img.is-loading { opacity: .35; }
+.lightbox__caption { max-width: 720px; text-align: center; font-size: .95rem; color: #b9a9d9; }
+
+/* Telefonda önceki/sonraki düğmeleri resmin altına, yazının yanına iner */
+@media (max-width: 640px) {
+  .lightbox[open] { grid-template-columns: 1fr 1fr; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .lightbox__figure { grid-column: 1 / -1; grid-row: 2; padding-bottom: 8px; }
+  .lightbox__nav { grid-row: 3; margin-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .lightbox__prev { grid-column: 1; justify-self: end; margin-right: 12px; }
+  .lightbox__next { grid-column: 2; justify-self: start; margin-left: 12px; }
+}

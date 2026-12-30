@@ -6,6 +6,7 @@ Format [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 ## [Unreleased]
 
 ### Eklendi
+- Proje detay sayfalarındaki ekran görüntülerine tıklayınca resim artık yeni sekmede değil, aynı sayfada büyük açılıyor; önceki/sonraki düğmeleri, klavye ok tuşları ve telefonda kaydırma ile resimler arasında geçilebiliyor (TR + EN).
 - Proje detay sayfalarının linki Discord, X veya WhatsApp'ta paylaşılınca artık sitenin genel kartı yerine o projenin kendi logolu ve başlıklı önizleme resmi çıkıyor.
 
 ### Değişti
