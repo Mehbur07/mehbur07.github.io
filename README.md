@@ -41,6 +41,7 @@ assets/css/style.css     Ortak stil: renkler, yazı tipleri, düğmeler, kartlar
 assets/js/main.js        Menü ve alt bilgi, tema düğmesi, dil seçimi, pixel M07, parçacık efekti
 assets/js/translations.js  TR/EN metinleri
 assets/img/              Siteye giren (küçültülmüş) görseller; og-image.jpg = link paylaşılınca çıkan 1200x630 kart
+assets/img/og/           Proje detay sayfalarının kendi paylaşım kartları (1200x630); bu bilgisayarda kaynak-gorseller/make_og.py ile yeniden üretilir
 assets/img/projeler/     Detay sayfalarındaki ekran görüntüleri, eşya dokuları ve oyun videoları (+ kapak resimleri)
 ROADMAP.md               Proje fazları
 PROGRESS.md              Oturumlar arası ilerleme notları
