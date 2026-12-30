@@ -1,0 +1,48 @@
+# YouTube yayın durumu: her ~10 dakikada bir kanala bakar, sonucu "live-status"
+# branch'indeki live.json dosyasına yazar. Sitedeki "Yayındayım" etiketi bu dosyayı okur.
+# Kick ve Twitch'i site kendisi kontrol eder; burada sadece YouTube var.
+name: Yayın durumu (YouTube)
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'   # GitHub yoğunken birkaç dakika gecikebilir
+  workflow_dispatch:          # Actions sekmesinden elle de çalıştırılabilir
+
+permissions:
+  contents: write             # live-status branch'ine yazabilmek için
+
+concurrency:
+  group: live-status
+  cancel-in-progress: false
+
+jobs:
+  youtube:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: live-status branch'ini hazırla
+        run: |
+          if git ls-remote --exit-code --heads origin live-status >/dev/null; then
+            git fetch --depth=1 origin +refs/heads/live-status:refs/remotes/origin/live-status
+            git worktree add -B live-status /tmp/live origin/live-status
+          else
+            # İlk çalıştırma: sadece live.json içeren boş bir branch oluştur
+            git worktree add --detach /tmp/live
+            git -C /tmp/live switch --orphan live-status
+          fi
+
+      - name: YouTube'a bak
+        run: python .github/scripts/youtube_live.py Mehbur07 /tmp/live/live.json
+
+      - name: Değiştiyse kaydet
+        working-directory: /tmp/live
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add live.json
+            git commit -m "chore: update YouTube live status"
+            git push origin live-status
+          fi

@@ -9,6 +9,7 @@
    7) İletişim formu (Web3Forms)
    8) Açılır pencereler (Projelerim: "İndir" ve "Git")
    9) Galeri lightbox'ı: proje detay sayfalarındaki ekran görüntüleri aynı sayfada büyük açılır
+  10) "Yayındayım" etiketi: Kick, Twitch veya YouTube'da canlı yayındayken logonun üstünde çıkar
    ========================================================= */
 (function () {
   'use strict';
@@ -78,10 +79,13 @@
     el.innerHTML =
       '<a class="skip-link" href="#main" data-i18n="skip"></a>' +
       '<div class="container header-inner">' +
-        '<a class="brand" href="index.html" aria-label="Mehbur07">' +
-          '<img src="assets/img/mehbur07-logo.jpg" alt="" width="40" height="40">' +
-          '<span>MEHBUR<b>07</b></span>' +
-        '</a>' +
+        '<div class="brand-wrap">' +
+          '<a class="brand" href="index.html" aria-label="Mehbur07">' +
+            '<img src="assets/img/mehbur07-logo.jpg" alt="" width="40" height="40">' +
+            '<span>MEHBUR<b>07</b></span>' +
+          '</a>' +
+          liveBadgeHtml('live-badge--header') +
+        '</div>' +
         '<nav class="site-nav" id="site-nav" data-i18n-attr="aria-label:nav.label">' +
           '<ul>' + links + '</ul>' +
         '</nav>' +
@@ -187,6 +191,7 @@
       btn.setAttribute('aria-pressed', String(btn.getAttribute('data-lang') === root.lang));
     });
     updateThemeButton();
+    renderLive();
   }
 
   /* ---------- 4) Pixel yazı ---------- */
@@ -533,6 +538,100 @@
     });
   }
 
+  /* ---------- 10) "Yayındayım" etiketi ---------- */
+
+  // Kick ve Twitch'e site açıkken doğrudan sorulur (anında). YouTube anahtarsız
+  // sorulamadığı için GitHub Actions her ~10 dakikada bir kanala bakıp sonucu
+  // "live-status" branch'indeki live.json dosyasına yazar (.github/workflows/live-status.yml).
+  // Sıra önemli: aynı anda iki yerde yayındaysan ilk sıradaki platformun linki kullanılır.
+  var LIVE_SOURCES = [
+    { name: 'Kick', url: 'https://kick.com/Mehbur07', api: 'https://kick.com/api/v2/channels/mehbur07', type: 'json',
+      check: function (data) { return !!(data && data.livestream && data.livestream.is_live === true); } },
+    { name: 'Twitch', url: 'https://twitch.tv/Mehbur07', api: 'https://decapi.me/twitch/uptime/mehbur07', type: 'text',
+      // DecAPI yayındayken "1 hour, 5 minutes" gibi süre yazar; "offline" ya da hata mesajı yayında sayılmaz
+      check: function (text) { return /\b\d+\s+(second|minute|hour|day)s?\b/i.test(text) && !/offline|error|not found/i.test(text); } },
+    { name: 'YouTube', url: 'https://www.youtube.com/@Mehbur07/live',
+      api: 'https://raw.githubusercontent.com/Mehbur07/mehbur07.github.io/live-status/live.json', type: 'json',
+      check: function (data) {
+        var yt = data && data.youtube;
+        if (!yt || yt.live !== true) return false;
+        // Actions durursa eski "yayında" bilgisi takılı kalmasın: 40 dakikadan eskiyse yok say
+        var checked = Date.parse(yt.checked);
+        var age = Date.now() - checked;
+        if (!isFinite(checked) || age > 40 * 60 * 1000 || age < -5 * 60 * 1000) return false;
+        // Video adresi sadece beklenen biçimdeyse kullanılır, yoksa kanalın /live sayfası
+        return /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/.test(yt.url || '') ? yt.url : true;
+      } }
+  ];
+  var LIVE_EVERY = 2 * 60 * 1000;   // site açıkken 2 dakikada bir kontrol
+  var liveState = null;             // { name, url } ya da null (yayında değil)
+  var liveRound = 0;
+  var liveLastRun = 0;
+
+  function liveBadgeHtml(extraClass) {
+    return '<a class="live-badge ' + extraClass + '" data-live-badge target="_blank" rel="noopener noreferrer" hidden>' +
+      '<span class="live-badge__dot" aria-hidden="true"></span>' +
+      '<span class="live-badge__text">Yayındayım</span>' +
+      '<span class="live-badge__platform" lang="en" aria-hidden="true"></span>' +
+    '</a>';
+  }
+
+  // Zaman aşımlı istek: cevap 8 saniyede gelmezse vazgeçilir, sayfa takılmaz
+  function liveFetch(source) {
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : 0;
+    return fetch(source.api, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return source.type === 'json' ? res.json() : res.text();
+      })
+      .then(function (data) {
+        clearTimeout(timer);
+        var result = source.check(data);
+        if (!result) return null;
+        return { name: source.name, url: typeof result === 'string' ? result : source.url };
+      })
+      .catch(function () { clearTimeout(timer); return null; });   // hata = yayında değil say
+  }
+
+  function checkLive() {
+    if (typeof fetch !== 'function') return;
+    var round = ++liveRound;
+    liveLastRun = Date.now();
+    Promise.all(LIVE_SOURCES.map(liveFetch)).then(function (results) {
+      if (round !== liveRound) return;   // daha yeni bir kontrol başladıysa eski cevabı at
+      liveState = null;
+      for (var i = 0; i < results.length; i++) { if (results[i]) { liveState = results[i]; break; } }
+      renderLive();
+    });
+  }
+
+  // Etiketleri o anki duruma ve dile göre günceller (dil değişince de çağrılır)
+  function renderLive() {
+    document.querySelectorAll('[data-live-badge]').forEach(function (badge) {
+      if (!liveState) { badge.hidden = true; badge.removeAttribute('href'); return; }
+      badge.href = liveState.url;
+      badge.querySelector('.live-badge__text').textContent = t('live.label') || 'Yayındayım';
+      badge.querySelector('.live-badge__platform').textContent = liveState.name;
+      badge.setAttribute('aria-label', (t('live.watch') || 'Yayındayım: {platform} üzerinden izle (yeni sekmede açılır)')
+        .replace('{platform}', liveState.name));
+      badge.hidden = false;
+    });
+  }
+
+  function setupLive() {
+    // Ana sayfadaki sahnede pixel M07 yazısının üstüne büyük etiket
+    var m07 = document.querySelector('.hero [data-pixel="M07"]');
+    if (m07) m07.insertAdjacentHTML('beforebegin', liveBadgeHtml('live-badge--hero'));
+    if (!document.querySelector('[data-live-badge]')) return;
+    checkLive();
+    setInterval(function () { if (document.visibilityState !== 'hidden') checkLive(); }, LIVE_EVERY);
+    // Başka sekmeden dönünce, son kontrol 1 dakikadan eskiyse hemen tekrar bak
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && Date.now() - liveLastRun > 60 * 1000) checkLive();
+    });
+  }
+
   /* ---------- Başlat ---------- */
 
   var header = document.querySelector('[data-layout="header"]');
@@ -553,4 +652,5 @@
   // Sadece resim linki olan galeriler (doku galerisinde link yok); çok eski tarayıcıda link yeni sekmede açar
   var galleries = Array.prototype.filter.call(document.querySelectorAll('.gallery'), function (g) { return g.querySelector('a[href]'); });
   if (galleries.length && typeof HTMLDialogElement === 'function') setupLightbox(galleries);
+  setupLive();
 })();
