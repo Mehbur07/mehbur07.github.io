@@ -8,6 +8,7 @@
    6) "STABİL DEĞİL" polis bandının açısı
    7) İletişim formu (Web3Forms)
    8) Açılır pencereler (Projelerim: "İndir" ve "Git")
+   9) Galeri lightbox'ı: proje detay sayfalarındaki ekran görüntüleri aynı sayfada büyük açılır
    ========================================================= */
 (function () {
   'use strict';
@@ -420,6 +421,118 @@
     });
   }
 
+  /* ---------- 9) Galeri lightbox'ı (proje detay sayfaları) ---------- */
+
+  // .gallery içindeki resim linkine basınca resim aynı sayfada büyük açılır.
+  // JavaScript çalışmazsa link eskisi gibi resmi yeni sekmede açar.
+  var ICON_CLOSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  var ICON_PREV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+  var ICON_NEXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+
+  function setupLightbox(galleries) {
+    var dialog = document.createElement('dialog');
+    dialog.className = 'lightbox';
+    dialog.innerHTML =
+      '<div class="lightbox__bar">' +
+        '<p class="lightbox__count" aria-hidden="true"></p>' +
+        '<button type="button" class="lightbox__btn lightbox__close">' + ICON_CLOSE + '</button>' +
+      '</div>' +
+      '<button type="button" class="lightbox__btn lightbox__nav lightbox__prev">' + ICON_PREV + '</button>' +
+      '<figure class="lightbox__figure"><img class="lightbox__img" alt=""><figcaption class="lightbox__caption"></figcaption></figure>' +
+      '<button type="button" class="lightbox__btn lightbox__nav lightbox__next">' + ICON_NEXT + '</button>' +
+      // Resim değişince ekran okuyucu "3 / 6: resim açıklaması" diye haber verir
+      '<p class="sr-only" aria-live="polite"></p>';
+    document.body.appendChild(dialog);
+
+    var img = dialog.querySelector('.lightbox__img');
+    var caption = dialog.querySelector('.lightbox__caption');
+    var count = dialog.querySelector('.lightbox__count');
+    var live = dialog.querySelector('[aria-live]');
+    var closeBtn = dialog.querySelector('.lightbox__close');
+    var prevBtn = dialog.querySelector('.lightbox__prev');
+    var nextBtn = dialog.querySelector('.lightbox__next');
+    var items = [];
+    var index = 0;
+    var trigger = null;
+
+    function show(i) {
+      index = (i + items.length) % items.length;
+      var link = items[index];
+      var thumb = link.querySelector('img');
+      var cap = link.closest('figure') && link.closest('figure').querySelector('figcaption');
+      var text = cap ? cap.textContent : '';
+      img.classList.add('is-loading');
+      img.onload = function () { img.classList.remove('is-loading'); };
+      img.src = link.getAttribute('href');
+      if (img.complete) img.classList.remove('is-loading');   // önbellekteki resim hemen hazırdır
+      img.alt = thumb ? thumb.alt : '';
+      caption.textContent = text;
+      count.textContent = (index + 1) + ' / ' + items.length;
+      live.textContent = items.length > 1 ? count.textContent + (text ? ': ' + text : '') : text;
+      // Sonraki resmi önceden indir ki geçiş beklemesin
+      if (items.length > 1) new Image().src = items[(index + 1) % items.length].getAttribute('href');
+    }
+
+    function open(group, i, link) {
+      items = group;
+      trigger = link;
+      // Düğme yazıları her açılışta o anki dilden okunur
+      dialog.setAttribute('aria-label', t('lightbox.label') || 'Resim görüntüleyici');
+      closeBtn.setAttribute('aria-label', t('lightbox.close') || 'Kapat');
+      prevBtn.setAttribute('aria-label', t('lightbox.prev') || 'Önceki resim');
+      nextBtn.setAttribute('aria-label', t('lightbox.next') || 'Sonraki resim');
+      dialog.classList.toggle('lightbox--single', items.length < 2);
+      show(i);
+      root.classList.add('lightbox-open');   // arka sayfa kaymasın
+      dialog.showModal();
+      closeBtn.focus();
+    }
+
+    dialog.addEventListener('close', function () {
+      root.classList.remove('lightbox-open');
+      img.removeAttribute('src');
+      if (trigger) trigger.focus();
+    });
+    closeBtn.addEventListener('click', function () { dialog.close(); });
+    prevBtn.addEventListener('click', function () { show(index - 1); });
+    nextBtn.addEventListener('click', function () { show(index + 1); });
+
+    // Resmin, yazının ya da düğmelerin dışındaki boş alana basınca kapanır
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog || event.target.classList.contains('lightbox__figure')) dialog.close();
+    });
+
+    dialog.addEventListener('keydown', function (event) {
+      if (items.length < 2) return;
+      if (event.key === 'ArrowLeft') { event.preventDefault(); show(index - 1); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); show(index + 1); }
+    });
+
+    // Telefonda parmakla sağa/sola kaydırınca resim değişir
+    var startX = null;
+    dialog.addEventListener('touchstart', function (event) {
+      startX = event.touches.length === 1 ? event.touches[0].clientX : null;
+    }, { passive: true });
+    dialog.addEventListener('touchend', function (event) {
+      if (startX === null || items.length < 2) return;
+      var dx = event.changedTouches[0].clientX - startX;
+      startX = null;
+      if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    galleries.forEach(function (gallery) {
+      var links = Array.prototype.slice.call(gallery.querySelectorAll('a[href]'));
+      links.forEach(function (link, i) {
+        link.addEventListener('click', function (event) {
+          // Ctrl/Cmd/orta tık ile yeni sekmede açmak isteyene dokunma
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
+          event.preventDefault();
+          open(links, i, link);
+        });
+      });
+    });
+  }
+
   /* ---------- Başlat ---------- */
 
   var header = document.querySelector('[data-layout="header"]');
@@ -437,4 +550,7 @@
   document.querySelectorAll('.tape').forEach(fitTape);
   document.querySelectorAll('[data-contact-form]').forEach(setupContactForm);
   document.querySelectorAll('[data-dialog]').forEach(setupDialog);
+  // Sadece resim linki olan galeriler (doku galerisinde link yok); çok eski tarayıcıda link yeni sekmede açar
+  var galleries = Array.prototype.filter.call(document.querySelectorAll('.gallery'), function (g) { return g.querySelector('a[href]'); });
+  if (galleries.length && typeof HTMLDialogElement === 'function') setupLightbox(galleries);
 })();
