@@ -2,6 +2,22 @@
 
 ### [2026-12-30 - Mehbur07]
 - **Yapılanlar & Kararlar:**
+  - `feature/live-badge`: yayındayken neon lime "YAYINDAYIM / LIVE NOW" etiketi; kullanıcı kararı: hem üst menü logosu hem ana sayfa M07 sahnesi, YouTube gecikmeli de olsa dahil
+  - Kick (kick.com API) ve Twitch (DecAPI) tarayıcıdan 2 dk'da bir; YouTube için `.github/workflows/live-status.yml` + `.github/scripts/youtube_live.py` her ~10 dk `/live` sayfasına bakıp `live-status` branch'ine `live.json` yazıyor (canonical watch adresi + `"isLiveNow":true`; kanalın /live sayfası yayın yokken planlanmış yayına yönleniyor, sadece adrese bakmak yanlış alarm verirdi)
+  - Öncelik Kick > Twitch > YouTube; 40 dk'dan eski YouTube bilgisi yok sayılıyor; hata = yayında değil
+  - Plan Antigravity'ye danışıldı (Twitch süre kalıbı, `[hidden]` CSS, zaman aşımı, eski cevabı atma, video id doğrulama önerileri uygulandı)
+  - Sahte (mock) cevaplarla test edildi: yayında değil, Kick+Twitch, taze/eski YouTube, bozuk JSON, açık tema EN, 375 px
+- **Son Commit:** 8a4527d Merge pull request #48 from Mehbur07/feature/gallery-lightbox
+- **Aktif Branch:** main
+- **Sıradaki İlk İş (Next Action):** Kullanıcı gerçekten yayın açtığında etiketin çıktığını birlikte kontrol etmek
+- **Bilinen Sorunlar / Dikkat Edilmesi Gerekenler:**
+  - `live-status` branch'i workflow'un ilk çalışmasıyla oluşur; o zamana kadar konsolda live.json için 404 görünür
+  - Kick API resmi değil; Kick değiştirirse/engellerse etiket Kick için çalışmaz (site bozulmaz)
+  - Deploy kontrolünde `gh run list` artık YouTube workflow çalışmalarını da gösterir; "pages build and deployment" ile filtrele
+  - `assets/img/win11web.svg` kullanılmıyor; silinmesi kullanıcı onayına bağlı
+
+### [2026-12-30 - Mehbur07]
+- **Yapılanlar & Kararlar:**
   - UI/UX kontrolü (/ui-ux-pro-max): kontrast, düğme boyutları, ekran okuyucu etiketleri, lazy loading iyi durumda; 3 iyileştirme yapıldı
   - PR #46 `fix/ext-arrow-screen-reader`: dışarı giden düğmelerdeki "↗" ekran okuyucuda okunmuyor (`content: "↗" / ""`)
   - PR #47 `feature/project-og-images`: 5 detay sayfasına kendi 1200x630 paylaşım kartı (`assets/img/og/`); üretici betik bu bilgisayarda `kaynak-gorseller/make_og.py`

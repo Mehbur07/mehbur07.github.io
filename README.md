@@ -61,6 +61,17 @@ kaynak-gorseller/        Logoların orijinalleri (git'e girmez, sadece bu bilgis
 - **Detay sayfasına ekran görüntüsü eklemek:** `.gallery` içine `<figure><a href="resim"><img …></a><figcaption>…</figcaption></figure>` ekle. Tıklayınca resim aynı sayfada büyük açılır (lightbox: `assets/js/main.js` → `setupLightbox`); ok tuşları ve telefonda kaydırma ile resimler arasında geçilir. JavaScript çalışmazsa link resmi yeni sekmede açar.
 - **Bir projeye "STABİL DEĞİL" bandı eklemek:** Karta `card--taped` sınıfını ve içine `<div class="tape" aria-hidden="true">STABİL DEĞİL ⚠ …</div>` ekle; açısı otomatik ayarlanır.
 
+## "Yayındayım" etiketi
+
+Kick, Twitch veya YouTube'da canlı yayındayken üst menüdeki logonun ve ana sayfadaki pixel M07 yazısının üstünde neon lime "YAYINDAYIM" etiketi çıkar; tıklayınca yayın yeni sekmede açılır. Yayında değilken hiç görünmez.
+
+- **Kick:** site açıkken her 2 dakikada bir `kick.com/api/v2/channels/mehbur07` adresine sorulur.
+- **Twitch:** aynı sıklıkla, ücretsiz DecAPI hizmeti üzerinden (`decapi.me/twitch/uptime/mehbur07`).
+- **YouTube:** anahtarsız tarayıcıdan öğrenilemediği için `.github/workflows/live-status.yml` her ~10 dakikada bir `.github/scripts/youtube_live.py` betiğini çalıştırır; sonuç `live-status` branch'indeki `live.json` dosyasına yazılır, site bu dosyayı okur. Bu yüzden YouTube'da etiket birkaç dakika gecikmeyle çıkar. 40 dakikadan eski "yayında" bilgisi yok sayılır.
+- Kanal adresleri `assets/js/main.js` içindeki `LIVE_SOURCES` listesinde. Kanal adı değişirse orayı ve workflow'daki `Mehbur07` yazısını güncelle.
+- GitHub, uzun süre hiç commit gelmeyen repolarda zamanlanmış workflow'ları 60 gün sonra durdurur; durursa Actions sekmesinden "Yayın durumu (YouTube)" iş akışını yeniden etkinleştir.
+- Ziyaretçinin tarayıcısı bu kontrol için kick.com, decapi.me ve raw.githubusercontent.com adreslerine istek gönderir.
+
 ## Yayına alma
 
 `main` branch'ine merge edilen her değişiklik birkaç dakika içinde otomatik olarak https://mehbur07.github.io adresinde yayınlanır. `main` korumalıdır; değişiklikler Pull Request ile girer.
