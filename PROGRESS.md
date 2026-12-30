@@ -1,5 +1,20 @@
 # İlerleme Notları
 
+### [2026-12-30 - Mehbur07]
+- **Yapılanlar & Kararlar:**
+  - UI/UX kontrolü (/ui-ux-pro-max): kontrast, düğme boyutları, ekran okuyucu etiketleri, lazy loading iyi durumda; 3 iyileştirme yapıldı
+  - PR #46 `fix/ext-arrow-screen-reader`: dışarı giden düğmelerdeki "↗" ekran okuyucuda okunmuyor (`content: "↗" / ""`)
+  - PR #47 `feature/project-og-images`: 5 detay sayfasına kendi 1200x630 paylaşım kartı (`assets/img/og/`); üretici betik bu bilgisayarda `kaynak-gorseller/make_og.py`
+  - `feature/gallery-lightbox`: ekran görüntüleri aynı sayfada `<dialog>` lightbox'ta açılıyor (önceki/sonraki, ok tuşları, kaydırma, aria-live, kaydırma kilidi; TR/EN)
+  - Plan Antigravity'ye danışıldı (kaydırma kilidi, dvh, aria-live, 48 px düğme önerileri uygulandı); og ve lightbox değişiklikleri Codex'e incelettirildi, hata bulunmadı
+- **Son Commit:** af4899f Merge pull request #47 from Mehbur07/feature/project-og-images
+- **Aktif Branch:** main
+- **Sıradaki İlk İş (Next Action):** "Yayındayım" rozeti: Kick/Twitch/YouTube'da canlı yayındayken logonun üstünde neon lime yazı (kullanıcı istedi; yöntem anahtar gerektirmeyen kaynaklarla araştırılıyor)
+- **Bilinen Sorunlar / Dikkat Edilmesi Gerekenler:**
+  - Antigravity headless modda araç izni isteyince duruyor; isteğe "araç kullanma" yazınca cevap veriyor
+  - Yerel test sunucusunda tarayıcı eski main.js/translations.js'i önbellekten okuyabilir; test ederken önbelleği yenile
+  - `assets/img/win11web.svg` kullanılmıyor; silinmesi kullanıcı onayına bağlı
+
 ### [2026-11-25 - Mehbur07]
 - **Yapılanlar & Kararlar:**
   - `feature/project-detail-pages`: 5 proje detay sayfası (`proje-mehburmc-launcher.html`, `proje-death-note.html`, `proje-iron-golem-troll.html`, `proje-garip-seyler-mc.html`, `proje-mehburity.html`). MehPiX'in PyAI sayfası örnek alındı: geri linki, başlık + "Yayında", etiketler, İndir / Kaynak Kodu, özellikler, görüntüler, gereksinimler, kurulum, SHA-256, sağda "Bilgiler" kutusu
