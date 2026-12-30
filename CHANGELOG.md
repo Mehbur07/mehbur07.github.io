@@ -54,6 +54,7 @@ Format [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 - Win11 Web kartı, proje VirtualMOS adıyla baştan yazıldığı için "Üzerinde Çalıştığım Projeler" bölümüne taşındı; siteye git ve kaynak kodu düğmeleri kaldırıldı.
 
 ### Düzeltildi
+- Dışarı giden düğmelerdeki (örn. "Kaynak Kodu ↗") ok işareti artık ekran okuyucularda "kuzeydoğu oku" diye sesli okunmuyor; ok ekranda görünmeye devam ediyor.
 - Win11 Web kartının resminde Windows logosuna benzeyen dört kare yerine Win11 Web'in kendi pencere simgesi kullanılıyor.
 
 ### Eklendi
