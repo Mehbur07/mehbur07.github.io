@@ -932,8 +932,10 @@ main .container,
   box-shadow: 0 0 8px currentColor;
 }
 
-/* Siteden dışarı giden düğme: sonunda ok işareti */
-.btn--ext::after { content: "↗"; font-size: .9em; }
+/* Siteden dışarı giden düğme: sonunda ok işareti.
+   Sondaki / "" kısmı oku ekran okuyucuya boş okutur (yoksa "kuzeydoğu oku" der);
+   bunu bilmeyen eski tarayıcılar ikinci satırı yok sayar ve ilk satırdaki ok yine görünür. */
+.btn--ext::after { content: "↗"; content: "↗" / ""; font-size: .9em; }
 
 /* Gövde: solda içerik, geniş ekranda sağda kaydırırken yerinde duran "Bilgiler" kutusu */
 .project-body { padding-top: clamp(36px, 6vw, 64px); }
